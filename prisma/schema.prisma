@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Service {
+  id         Int      @id @default(autoincrement())
+  name       String
+  duration   String
+  price      Int
+  isVisitFee Boolean  @default(false)
+  order      Int
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model SiteSettings {
+  id           Int    @id @default(1)
+  businessName String @default("Ayurvedic Massage Therapists")
+  tagline      String @default("Relax · Rejuvenate · Refresh")
+  heroText     String @default("Professional Ayurvedic massage therapy for female clients")
+  phone1       String @default("+91 98765 43210")
+  phone2       String @default("")
+  email        String @default("info@ayurvedicmassage.com")
+  serviceAreas String @default("Ahmedabad | Gandhinagar")
+  hours        String @default("10:00 AM – 6:00 PM")
+  hotelFee     Int    @default(500)
+  homeFee      Int    @default(300)
+}
+
+model FeatureItem {
+  id      Int    @id @default(autoincrement())
+  label   String
+  section String
+  order   Int
+}
+
+model Booking {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  service   String
+  visitType String   @default("clinic")
+  address   String?
+  notes     String?
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+}
+
+model AdminUser {
+  id       Int    @id @default(1)
+  email    String @unique
+  password String
+}
