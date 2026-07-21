@@ -103,6 +103,46 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── About Us ── */}
+      <section className="bg-lightcream py-20 px-4">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div>
+            <p className="text-gold font-inter text-xs tracking-[0.3em] uppercase mb-3">Our Story</p>
+            <h2 className="font-cormorant text-4xl md:text-5xl font-bold text-forest mb-2">About Us</h2>
+            <div className="w-16 h-0.5 bg-gold mb-6" />
+            <p className="text-gray-600 font-inter text-sm leading-relaxed mb-4">
+              Since 2018, Ayurvedic Massage Therapists has been dedicated to bringing the
+              ancient healing traditions of Ayurveda to modern life. Our team of experienced,
+              certified female therapists blends time-honoured techniques with genuine care to
+              help every client relax, rejuvenate and restore balance.
+            </p>
+            <p className="text-gray-600 font-inter text-sm leading-relaxed">
+              Every session is tailored to your individual needs, performed with authentic oils
+              and methods, and delivered with the highest standards of hygiene and
+              professionalism — at our clinic, your home, or your hotel.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-5">
+            {[
+              { value: "6+", label: "Years of Experience" },
+              { value: "1000+", label: "Happy Clients" },
+              { value: "100%", label: "Female Therapists" },
+              { value: "5★", label: "Client Rated" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="bg-white rounded-2xl p-6 text-center border border-gold/10 shadow-sm"
+              >
+                <p className="font-cormorant text-4xl font-bold text-forest">{stat.value}</p>
+                <p className="text-gray-500 font-inter text-xs mt-2 uppercase tracking-wide">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── Why Choose Us ── */}
       <section className="bg-cream py-20 px-4">
         <div className="max-w-5xl mx-auto">
@@ -158,6 +198,54 @@ export default async function HomePage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Testimonials ── */}
+      <section className="bg-cream py-20 px-4">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-gold font-inter text-xs tracking-[0.3em] uppercase mb-3">Testimonials</p>
+            <h2 className="font-cormorant text-4xl md:text-5xl font-bold text-forest">What Our Clients Say</h2>
+            <div className="gold-divider max-w-xs mx-auto" />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                name: "Priya S.",
+                text: "Absolutely wonderful experience. The therapist was professional, gentle and truly understood what my body needed. I left feeling completely rejuvenated.",
+              },
+              {
+                name: "Anjali M.",
+                text: "Booked a home visit and it was so convenient. Clean, hygienic and relaxing — exactly what a stressful week called for. Highly recommend!",
+              },
+              {
+                name: "Sneha R.",
+                text: "The best Ayurvedic massage I've had in the city. Authentic techniques, warm hospitality, and a calming atmosphere throughout the session.",
+              },
+            ].map((t) => (
+              <div
+                key={t.name}
+                className="bg-white rounded-2xl p-6 shadow-sm border border-gold/10 flex flex-col gap-4"
+              >
+                <div className="flex gap-1 text-gold text-sm">
+                  {"★★★★★"}
+                </div>
+                <p className="text-gray-600 font-inter text-sm leading-relaxed italic">
+                  &ldquo;{t.text}&rdquo;
+                </p>
+                <div className="flex items-center gap-3 mt-auto pt-2 border-t border-gold/10">
+                  <div className="w-10 h-10 rounded-full bg-forest flex items-center justify-center text-gold font-cormorant font-bold flex-shrink-0">
+                    {t.name.charAt(0)}
+                  </div>
+                  <div>
+                    <p className="font-inter text-sm font-semibold text-forest">{t.name}</p>
+                    <p className="text-xs text-gray-400 font-inter">Verified Client</p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

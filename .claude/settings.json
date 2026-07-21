@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:3003)",
+      "Bash(pkill -f \"next dev.*3003\")",
+      "Bash(lsof -ti:3003)",
+      "Bash(xargs -r kill)"
+    ]
+  }
+}
